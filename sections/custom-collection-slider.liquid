@@ -1,0 +1,264 @@
+<style>
+  .custom-collection__slider {
+    max-width: 1560px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .custom-collection__slider {
+      margin: 70px auto 30px;
+    }
+  }
+
+
+  .custom-collection__slider__heading {
+    font-family: "Alata", sans-serif !important;
+    font-size: 32px;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #222;
+  }
+
+   @media screen and (max-width: 1150px) {
+    .custom-collection__slider__heading {
+      font-size: 24px;
+    }
+   }
+  
+   @media screen and (max-width: 767px) {
+    .custom-collection__slider__heading {
+      font-size: 20px;
+    }
+   }
+
+  .custom-collection__slider__sub-heading {
+    font-family: "Alata", sans-serif !important;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #222;;
+  }
+
+    @media screen and (max-width: 767px) {
+    .custom-collection__slider__sub-heading {
+      font-size: 14px;
+    }
+   }
+  
+  .custom-collection__slider p {
+    font-family: "Poppins", sans-serif !important;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #222;
+    margin-bottom: 75px;
+  }
+   @media screen and (max-width: 767px) {
+    .custom-collection__slider p {
+      font-size: 12px;
+      margin: 10px 0 40px;
+    }
+   }
+
+  .custom-collection__slider__slide-wrap {
+    margin: 40px 0;
+  }
+
+  @media screen and (max-width: 767px) {
+    .custom-collection__slider__slide-wrap {
+      margin: 20px 0;
+    }
+  }
+
+
+
+  
+
+  .custom-collection__slider__list {
+    display: flex;
+    justify-content: center;
+    {% comment %} gap: 20px; {% endcomment %}
+  }
+
+  .custom-collection__slider__slide {
+    width: 220px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .custom-collection__slider__img-box {
+    height: 220px;
+  }
+
+  .custom-collection__slider__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  @media screen and (max-width: 767px) {
+    .splide__arrows {
+      display: none;
+    }
+  }
+
+  .custom-collection__slider__img-label {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+
+  .splide__arrow {
+    border-radius: 0;
+    border: 1px solid #000;
+    transform: none;
+    top: -72px;
+  }
+  
+  .splide__arrow--next {
+    right: 30px
+  }
+  .splide__arrow--prev {
+    left: unset;
+    right: 70px;
+  }
+
+  /* .custom-collection__slider__list {
+    border: 1px solid red !important;
+  }
+ */
+
+  .splide__arrows.splide__arrows--ltr {
+    position: absolute;
+    right: 0;
+    top: 30px;
+  }
+  
+</style>
+
+
+
+
+
+{% assign menu = linklists['main-menu'] %}
+{% for top_link in menu.links %}
+  {% for sub_link in top_link.links %}
+    {% if sub_link.object.title == collection.title %}
+      <section class="custom-collection__slider splide js-collection-slider2" aria-label="Basic Structure Example">
+        <div class="splide__track">
+          <ul class="splide__list">
+           {% for sibling_link in top_link.links %}
+              <a class="custom-collection__slider__slide splide__slide" href="{{ sibling_link.object.url }}" {% if collection.metafields.custom.name_of_collection == sibling_link.object.metafields.custom.name_of_collection %}style="padding: 10px; font-size: 16px; border: 1px solid;"{% endif %}>
+                {% if sibling_link.type == 'collection_link' and sibling_link.object %}
+                  <div class="custom-collection__slider__img-box">
+                    {% assign collection_image = sibling_link.object.image %}
+                    {% assign fallback_image = sibling_link.object.products.first.featured_image %}
+                    {% if collection_image %}
+                      <img 
+                        class="custom-collection__slider__img" 
+                        src="{{ collection_image | img_url: 'medium' }}" 
+                        alt="{{ sibling_link.object.title }}" 
+                        width="100%" 
+                        height="" 
+                        loading="lazy"
+                      />
+                    {% elsif fallback_image %}
+                      <img 
+                        class="custom-collection__slider__img" 
+                        src="{{ fallback_image | img_url: 'medium' }}" 
+                        alt="{{ sibling_link.object.title }}" 
+                        width="100%" 
+                        height="" 
+                        loading="lazy"
+                      />
+                    {% endif %}
+                  </div>
+                  <span class="custom-collection__slider__img-label">
+                    {{ sibling_link.object.metafields.custom.name_of_collection | upcase }}
+                  </span>
+                {% endif %}
+              </a>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var splide = new Splide('.js-collection-slider2', {
+      type   : 'loop',
+      perPage: 6,
+      gap: 20,
+      pagination: false,
+      focus  : 'center',
+    });
+    splide.mount();
+  });
+</script>
+
+  
+
+
+{% schema %}
+  { 
+    "name": "Custom Collection Slider",
+    "settings": [
+        {
+          "type": "text",
+          "label": "Header",
+          "id": "id_header"
+        },
+        {
+          "type": "text",
+          "label": "Sub-Header",
+          "id": "id_sub-header"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "id_content"
+        },
+  
+    ],
+    "blocks": [
+      {
+        "type": "Image",
+        "name": "Collection",
+        "settings": [
+          {
+            "type": "image_picker",
+            "label": "Image",
+            "id": "id_img"
+          },
+          {
+            "type": "text",
+            "label": "Collection Label",
+            "id": "id_img-label"
+          },
+          {
+            "type": "url",
+            "label": "Collection Link",
+            "id": "id_link",
+          },
+        ]
+      },
+
+      
+    ],
+    "presets": [
+      {
+        "name": "Custom Collection Slider"
+      }
+    ],
+  }
+{% endschema %}

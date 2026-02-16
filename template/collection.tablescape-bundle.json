@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "custom_css": [
+        ".breadcrumb {display: none;}",
+        ".heading.h1 {font-size: 32px; text-align: center;}",
+        ".text-container {max-width: unset !important;}",
+        ".text-container {margin-bottom: 0; max-width: 800px !important;}"
+      ],
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "section_height": "medium",
+        "text_width": "large",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "custom_collection_slider_Y67me3": {
+      "type": "custom-collection-slider",
+      "name": "Custom Collection Slider",
+      "settings": {
+        "id_header": "",
+        "id_sub-header": "",
+        "id_content": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "disabled": true,
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": true,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "top",
+        "promotion_height": "small"
+      }
+    },
+    "custom_bundle_collection_z9a8wy": {
+      "type": "custom-bundle-collection",
+      "name": "Custom Collection Grid",
+      "settings": {
+        "collection": "tablescapes-bundle"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "custom_collection_slider_Y67me3",
+    "main",
+    "custom_bundle_collection_z9a8wy"
+  ]
+}

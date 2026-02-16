@@ -1,0 +1,9 @@
+{% assign collectionTag = product.metafields.custom.product_category_name | remove: '[' | remove: ']' | remove: '"' %}
+{% assign last_collection = product.collections.last %}
+{% if collectionTag != empty %}
+  <span class="custom-product__info-collection-tag">
+    {% if product.metafields.custom.sub_title != blank %}
+      Shop the full &nbsp<a href="{{ last_collection.url }}?filter.p.m.custom.product_category_name={{ collectionTag }}{{ raw | replace: ' ', '-' | downcase }}"> {{ collectionTag }}</a>&nbspcollection
+    {% endif %}
+  </span>
+{% endif %}

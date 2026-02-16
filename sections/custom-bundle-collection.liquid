@@ -1,0 +1,341 @@
+{% stylesheet %}
+
+.custom-collection-wrapper {
+  padding: 0 40px;
+}
+
+.custom-collection-grid {
+  display: grid;
+  /* grid-template-columns: repeat(3, 1fr); */
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1520px;
+  margin: 30px auto 0;
+}
+
+.custom-collection-grid .product-card {
+  text-align: center;
+}
+
+.custom-collection-grid img {
+  width: 100%;
+  display: block;
+}
+
+.product-item-wrapper {
+  margin-bottom: 60px;
+  /* border-bottom: 1px solid #d6d6d6; */
+}
+
+.product-image-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  /* FIX: Prevents the right column from stretching to match the left column's height */
+  align-items: start;
+  background: #000;
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;                
+  /* Be careful with % height on absolute/pointer elements if parent is not fixed */                
+  height: auto;    
+  cursor: pointer;                
+  padding: 0 10px 10px 0;                
+}                
+                
+.product-image-wrapper img {                
+  width: 100%;                
+  height: 100%;                
+  object-fit: cover;                
+  display: block;                
+  transition: opacity 0.3s ease;                
+}                
+                
+.product-image-wrapper img:nth-child(2) {                
+  object-fit: contain;                
+}                
+                
+.product-image-hover {                
+  position: absolute;                
+  top: 0;                
+  left: 0;                
+  opacity: 0;                
+}                
+                
+.product-image-wrapper:hover .product-image-hover {                
+  opacity: 1;                
+}                
+                
+.product-image-wrapper:hover .product-image-main {                
+  opacity: 0;                
+}                
+                
+.product-image-thumbnail-wrapper {                
+  display: grid;                
+  grid-template-columns: 1fr 1fr;                
+  gap: 10px;                
+  height: fit-content;                
+  /* Removed Column properties from here to avoid Grid conflict */                
+}
+
+
+
+.product-detail-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-detail-title {
+  margin-top: 15px;
+  text-align: left;
+}
+.product-detail-price {
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.product-bundle-button {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #000;
+  color: #fff;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.product-bundle-button:hover {
+  background: #fff;
+  border: 1px solid #000;
+  color: #000;
+  font-weight: 600;
+}
+
+.product-includes-wrapper {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 99;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  top: 0;
+  left: 0;
+}
+
+.product-includes-content {
+  position: relative;
+  background: #fff;
+  padding: 60px 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 1000px;
+  border-radius: 15px;
+}
+
+.product-includes-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 20px;
+}
+
+.product-includes-detail h4{
+  margin: 0 0 0 15px;
+}
+
+.product-includes-list {
+  padding: 0 0 0 40px;
+  margin: 0;
+}
+
+.product-includes-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+
+
+@media (max-width: 1100px) {
+  .custom-collection-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .custom-collection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image-wrapper {
+    height: auto;
+    padding: 0 0 5px 0;
+  }
+
+  .custom-collection-wrapper {
+    padding: 0;
+  }
+
+  .product-includes-content {
+    grid-template-columns: 1fr;
+    padding: 40px;
+    width: 90%;
+  }
+
+  .product-includes-detail {
+    padding-left: 0;
+  }
+
+  .product-includes-detail h4 {
+    padding: 0;
+    margin: 10px 0 !important;
+  }
+
+  .product-includes-list {
+    padding: 0 0 0 20px;
+  }
+
+  .product-image-container {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image-thumbnail-wrapper {
+    gap: 5px;
+  }
+
+  .product-item-wrapper {
+    margin-bottom: 30px;
+  }
+}
+
+
+{% endstylesheet %}
+
+<div class="custom-collection-wrapper">
+
+  {% if section.settings.collection == blank %}
+    <p>Please select a collection.</p>
+  {% else %}
+
+    {% assign selected_collection = collections[section.settings.collection.handle] %}
+
+    {% if selected_collection.products_count == 0 %}
+      <p>No products in this collection.</p>
+    {% else %}
+
+      <div class="custom-collection-grid">
+
+
+        <div class="product-includes-wrapper">
+          <div class="product-includes-content">
+            <img class="product-includes-img" src="" alt="">
+            <div class="product-includes-detail">
+              <h4>THIS BUNDLE INCLUDES:</h4>
+              <ul class="product-includes-list">
+              
+                <li>Click on a product image to see the contents.</li>
+              </ul>
+            </div>
+           
+            <button class="product-includes-close">
+              <svg width="25" height="25" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M27.9393 30.0607C28.5251 30.6464 29.4749 30.6464 30.0607 30.0607C30.6464 29.4749 30.6464 28.5251 30.0607 27.9393L22.1213 20L30.0607 12.0607C30.6464 11.4749 30.6464 10.5251 30.0607 9.93934C29.4749 9.35355 28.5251 9.35355 27.9393 9.93934L20 17.8787L12.0607 9.93934C11.4749 9.35355 10.5251 9.35355 9.93934 9.93934C9.35355 10.5251 9.35355 11.4749 9.93934 12.0607L17.8787 20L9.93934 27.9393C9.35355 28.5251 9.35355 29.4749 9.93934 30.0607C10.5251 30.6464 11.4749 30.6464 12.0607 30.0607L20 22.1213L27.9393 30.0607Z" fill="gray"></path>
+              </svg>
+            </button> 
+          </div>
+        </div>
+
+   
+        {% for product in selected_collection.products %}
+          <div class="product-card">
+
+            {% assign bundle_url = product.metafields.custom.bundle_link.value %}
+          
+            <div 
+              class="product-item-wrapper" 
+              data-product-image="{{ product.images[0] | img_url: '400x' }}"
+              data-bundle-key="{{ bundle_url }}" 
+            >
+
+            
+            <div class="product-image-container">
+              <div class="product-image-wrapper">
+                <img 
+                  class="product-image-main"
+                  src="{{ product.images[0] | img_url: '1200x' }}" 
+                  alt="{{ product.title }}"
+                >
+                {% if product.images.size > 1 %}
+                  <img 
+                    class="product-image-hover"
+                    src="{{ product.images[1] | img_url: '1200x' }}" 
+                    alt="{{ product.title }}"
+                  >
+                {% endif %}
+              </div>
+
+              <div class="product-image-thumbnail-wrapper">
+                {% comment %} 
+                  Loop through all images of the current product, 
+                  but skip the first one using offset: 1.
+                {% endcomment %}                
+                {% for image in product.images offset: 2 %}
+                  <img 
+                    class="product-image-thumbnail"
+                    {% comment %} 
+                      We use a smaller size like 100x or 200x for thumbnails 
+                      to improve page loading speed.
+                    {% endcomment %}                
+                    src="{{ image.src | img_url: '1200x' }}" 
+                    alt="{{ image.alt | escape }}"
+                    width="400"
+                    height="400"
+                    loading="lazy"
+                  >
+                {% endfor %}                
+              </div>
+
+            </div>
+
+              <a class="product-bundle-button" href="{{ bundle_url | default: product.url }}">+ Shop this Scape</a>
+              <div class="product-detail-wrap">
+                <span class="product-detail-title">{{ product.title }}</span>
+                <p class="product-detail-price">{{ product.price | money }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+ 
+
+      </div>
+
+    {% endif %}
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Custom Collection Grid",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Collection Grid"
+    }
+  ]
+}
+{% endschema %}

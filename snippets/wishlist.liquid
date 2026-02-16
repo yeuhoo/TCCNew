@@ -1,0 +1,299 @@
+<style>
+  .wishlist__container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 800px;
+    max-height: 800px;
+    overflow: auto;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .wishlist-item {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+  }
+
+
+
+  .wishlist-item__desc-wrap {
+    flex: 1;
+  }
+
+  .wishlist-item__desc-wrap a {
+    background: #fff;
+    border: 1px solid #eee;
+    color: #222;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .wishlist-item__desc-wrap a:hover {
+    background: #eee;
+  }
+
+  .remove-wishlist-btn {
+    color: #2e2e2e;
+    {% comment %} border: none;
+    color: white; {% endcomment %}
+    {% comment %} padding: 8px 12px; {% endcomment %}
+    {% comment %} border-radius: 5px; {% endcomment %}
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .remove-wishlist-btn:hover {
+    {% comment %} background: #d93636; {% endcomment %}
+     text-decoration: underline;
+  }
+
+  .wishlist__desc-container {
+    display: flex;
+  }
+
+
+
+  .wishlist__desc-wrap {
+    width: 100%;
+  }
+
+  .wishlist__desc-wrap a:hover {
+    text-decoration: underline;
+  }
+
+  .wishlist__item-title {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+
+  .wishlist__buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 10px;
+    flex-direction: column;
+    gap: 10px;
+    width: 150px;
+  }
+
+  .wishlist__buttons a {
+    height: fit-content;
+  }
+
+  .wishlist__buttons a:hover {
+    text-decoration: underline;
+  }
+
+  .wishlist__item-img {
+    min-width: 150px;
+    height: 150px;
+    border-radius: 8px;
+  }
+
+  .wishlist__item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .add-to-cart-btn:hover {
+    text-decoration: underline;
+  }
+
+
+  @media screen and (max-width: 767px) {
+    .wishlist__container {
+      padding: 0;
+      gap: 15px;
+      padding-right: 5px;
+      max-height: unset;
+    }
+
+    .wishlist__item-img {
+      min-width: 120px;
+      height: 120px;
+    }
+
+    .wishlist-item {
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+
+    .wishlist__buttons {
+      align-items: flex-start;
+      gap: 15px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .wishlist__item-title {
+      font-size: 16px;
+    }
+
+
+
+
+  }
+
+
+
+
+  
+
+</style>
+
+
+
+
+
+{% comment %} Make sure your metafield is: namespace = custom, key = wishlist_products (List of product references) {% endcomment %}
+
+{% if customer %}
+  {% assign wishlist_products = customer.metafields.custom.wishlist_products.value %}
+{% else %}
+  {% assign wishlist_products = nil %}
+{% endif %}
+
+<div id="wishlist-container" class="wishlist__container">
+  {% if wishlist_products and wishlist_products.size > 0 %}
+    {% for product in wishlist_products %}
+      <div class="wishlist-item" data-product-id="{{ product.id }}" data-handle="{{ product.handle }}">
+        <div class="wishlist__item-img">
+          <img src="{{ product.featured_image | img_url: '300x' }}" alt="{{ product.title }}">
+        </div>
+        <div>
+          <p><strong><a href="{{ product.url }}">{{ product.title }}</a></strong></p>
+          <p>{{ product.price | money }}</p>
+          <div style="margin-top:10px;">
+            <a href="{{ product.url }}">View product</a>
+            <button class="remove-wishlist-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="wishlist-empty">No items in your wishlist.</p>
+  {% endif %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("wishlist-container");
+  if (!container) return;
+
+  // If server did not render any .wishlist-item, try to render from localStorage (guest wishlist)
+  if (!container.querySelector(".wishlist-item")) {
+    const wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+
+    if (!wishlist || wishlist.length === 0) {
+      // leave the "No items..." message already shown by Liquid
+    } else {
+      // remove existing "No items" message
+      const emptyMsg = container.querySelector(".wishlist-empty");
+      if (emptyMsg) emptyMsg.remove();
+
+      // fetch product JSON for each handle and render
+      Promise.all(wishlist.map(handle =>
+        fetch(`/products/${handle}.js`).then(r => {
+          if (!r.ok) throw new Error("Product not found: " + handle);
+          return r.json();
+        }).catch(err => ({ error: true, handle, message: err.message }))
+      )).then(results => {
+        results.forEach(product => {
+          if (product.error) {
+            console.warn("[Wishlist] product not found:", product.handle, product.message);
+            return;
+          }
+
+          function formatMoney(cents) {
+            // Shopify product JSON returns price in cents
+            return (cents / 100).toLocaleString("en-US", {
+              style: "currency",
+              currency: "USD" // change to your shop currency, e.g. "PHP"
+            });
+          }
+
+          const html = `
+            <div class="wishlist-item" data-handle="${product.handle}" data-variant-id="${product.variants[0].id}">
+              <div class="wishlist__item-img">
+                <img src="${product.images && product.images[0] ? product.images[0] : ''}" alt="${product.title}">
+              </div>
+              <div class="wishlist__desc-wrap">
+                <p class="wishlist__item-title">${product.title}</p>
+                <div class="wishlist__desc-container">
+                  <div class="wishlist__desc-wrap">
+                    <span><strong>${formatMoney(product.price)}</strong></span><br>
+                    <a href="/products/${product.handle}">View product</a>
+                  </div>
+                  <div class="wishlist__buttons">
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                    <button class="remove-wishlist-btn">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          container.insertAdjacentHTML('beforeend', html);
+        });
+
+        if (!container.querySelector(".wishlist-item")) {
+          container.innerHTML = "<p class='wishlist-empty'>No items in your wishlist.</p>";
+        }
+      });
+    }
+  }
+
+  // Delegated handler for remove + add to cart
+  container.addEventListener("click", (e) => {
+    // REMOVE
+    if (e.target.classList.contains("remove-wishlist-btn")) {
+      const item = e.target.closest(".wishlist-item");
+      if (!item) return;
+
+      const handle = item.getAttribute("data-handle");
+      if (handle) {
+        let list = JSON.parse(localStorage.getItem("wishlist") || "[]");
+        list = list.filter(h => h !== handle);
+        localStorage.setItem("wishlist", JSON.stringify(list));
+      }
+
+      item.remove();
+      if (!container.querySelector(".wishlist-item")) {
+        container.innerHTML = "<p class='wishlist-empty'>No items in your wishlist.</p>";
+      }
+      return;
+    }
+
+    // ADD TO CART
+    if (e.target.classList.contains("add-to-cart-btn")) {
+      const item = e.target.closest(".wishlist-item");
+      const variantId = item.getAttribute("data-variant-id");
+
+      fetch("/cart/add.js", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: 1
+        })
+      })
+        .then(res => res.json())
+        .then(data => {
+          console.log("Added to cart:", data);
+          alert(`${data.title} added to cart ✅`);
+        })
+        .catch(err => console.error("Error adding to cart:", err));
+    }
+  });
+});
+</script>
+
+

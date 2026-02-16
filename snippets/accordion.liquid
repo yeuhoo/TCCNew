@@ -1,0 +1,164 @@
+<style>
+
+  .product-accordion {
+    border-radius: 8px;
+    overflow: hidden;
+     color: #222;
+     font-size: 14px;
+  }
+
+  .product-accordion:last-child {
+    border-bottom: 1px solid #ddd !important;
+  }
+
+  .product-accordion__item {
+    border-top: 1px solid #ddd;
+  }
+
+  .product-accordion__item--bb {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .product-accordion__header {
+    font-size: 16px;
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-accordion__header:hover {
+    background: #fcfcfc;
+  }
+
+  .product-accordion__content {
+    display: none;
+    background: #fff;
+  }
+
+  .product-accordion__content span {
+    padding-left: 20px;
+  }
+
+  .product-accordion__item.active .product-accordion__content {
+    display: block;
+  }
+
+    /* icon style */
+  .product-accordion__icon {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+
+</style>
+
+{% if product.metafields.custom.fabric_details %}
+  <div class="product-accordion">
+    <div class="product-accordion__item">
+      <div class="product-accordion__header">
+        Fabric Details
+        <span class="product-accordion__icon">+</span>
+      </div>
+      <div class="product-accordion__content">
+        <ul>
+          {% assign details_text = product.metafields.custom.fabric_details | metafield_text %}
+          {% assign details_text = details_text | replace: ' and ', ',' %}
+          {% assign detail_items = details_text | split: ',' %}
+          {% for item in detail_items %}
+            {% unless item == blank %}
+              <li>{{ item | strip }}</li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% if product.metafields.custom.product_details %}
+  <div class="product-accordion">
+    <div class="product-accordion__item">
+      <div class="product-accordion__header">
+        Product Details
+        <span class="product-accordion__icon">+</span>
+      </div>
+      <div class="product-accordion__content">
+        <ul>
+          {% assign details_text = product.metafields.custom.product_details | metafield_text %}
+          {% assign details_text = details_text | replace: ' and ', ',' %}
+          {% assign detail_items = details_text | split: ',' %}
+          {% for item in detail_items %}
+            {% unless item == blank %}
+              <li>{{ item | strip }}</li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% if product.metafields.custom.product_care %}
+  <div class="product-accordion">
+    <div class="product-accordion__item product-accordion__item--bb">
+      <div class="product-accordion__header">
+        Product Care
+        <span class="product-accordion__icon">+</span>
+      </div>
+      <div class="product-accordion__content">
+        <ul>
+          {% assign details_text = product.metafields.custom.product_care | metafield_text %}
+          {% assign details_text = details_text | replace: ' and ', ',' %}
+          {% assign detail_items = details_text | split: ',' %}
+          {% for item in detail_items %}
+            {% unless item == blank %}
+              <li>{{ item | strip }}</li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+
+  {% comment %} <div class="product-accordion">
+    <div class="product-accordion__item product-accordion__item--bb">
+      <div class="product-accordion__header">
+        SHIPPING
+        <span class="product-accordion__icon">+</span>
+      </div>
+      <div class="product-accordion__content">
+        <span>FREE SHIPPING On orders of $200 or more!</span>
+        <ul>
+          <li>Orders up to $49.99 - $15.00 Flat Rate Shipping</li>
+          <li>Orders $50.00 - $99.99 - $20.00 Flat Rate Shipping</li>
+          <li>Orders $100.00 - $149.99 - $25.00 Flat Rate Shipping</li>
+          <li>Orders $150.00 - $199.99 - $30.00 Flat Rate Shipping</li>
+          <li>Orders of $200.00 and more are shipped for FREE!</li>
+        </ul>
+      </div>
+    </div>
+  </div> {% endcomment %}
+
+
+
+<script>
+  document.querySelectorAll(".product-accordion__header").forEach(header => {
+    header.addEventListener("click", function () {
+      const item = this.parentElement;
+      const icon = this.querySelector(".product-accordion__icon");
+
+      item.classList.toggle("active");
+
+      if (item.classList.contains("active")) {
+        icon.textContent = "–";
+      } else {
+        icon.textContent = "+";
+      }
+    });
+  });
+</script>

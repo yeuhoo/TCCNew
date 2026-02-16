@@ -1,0 +1,171 @@
+{%- style -%}
+  .timer-section-{{ section.id }} {
+    padding: 80px 20px;
+    position: relative;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Background Image Logic */
+    {% if section.settings.bg_image != blank %}
+      background-image: url('{{ section.settings.bg_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% else %}
+      background-color: {{ section.settings.bg_color }};
+    {% endif %}
+  }
+
+  /* Dark overlay if using a background image for better text readability */
+  {% if section.settings.bg_image != blank %}
+  .timer-section-{{ section.id }}::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    z-index: 1;
+  }
+  {% endif %}
+
+  .timer-container {
+    position: relative;
+    z-index: 2; /* Sits above the background overlay */
+    max-width: 600px;
+    margin: 0 auto;
+    background: {{ section.settings.card_bg_color }};
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #e1e1e1;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+
+  .timer-title {
+    font-size: 42px;
+    font-weight: 800;
+    margin: 0;
+    color: #000;
+  }
+  .timer-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  .timer-display {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .timer-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 70px;
+  }
+  .timer-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: #000;
+    line-height: 1;
+  }
+  .timer-label {
+    font-size: 14px;
+    color: #999;
+    margin-top: 8px;
+  }
+  .timer-btn {
+    display: inline-block;
+    background: #222;
+    color: #fff;
+    padding: 15px 45px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+  }
+  .timer-btn:hover {
+    background: #444;
+  }
+
+  @media screen and (max-width: 600px) {
+    .timer-section-{{ section.id }} { padding: 40px 15px; }
+    .timer-number { font-size: 32px; }
+    .timer-display { gap: 10px; }
+  }
+{%- endstyle -%}
+
+<div class="timer-section-{{ section.id }}">
+  <div class="timer-container">
+    <h2 class="timer-title">{{ section.settings.title }}</h2>
+    <p class="timer-subtitle">{{ section.settings.subtitle }}</p>
+    
+    <div class="timer-display" id="countdown-{{ section.id }}">
+      <div class="timer-block">
+        <span class="timer-number" id="days-{{ section.id }}">00</span>
+        <span class="timer-label">Days</span>
+      </div>
+      <div class="timer-block">
+        <span class="timer-number" id="hrs-{{ section.id }}">00</span>
+        <span class="timer-label">Hrs</span>
+      </div>
+      <div class="timer-block">
+        <span class="timer-number" id="mins-{{ section.id }}">00</span>
+        <span class="timer-label">Mins</span>
+      </div>
+      <div class="timer-block">
+        <span class="timer-number" id="secs-{{ section.id }}">00</span>
+        <span class="timer-label">Secs</span>
+      </div>
+    </div>
+
+    {% if section.settings.btn_label != blank %}
+      <a href="{{ section.settings.btn_link }}" class="timer-btn">{{ section.settings.btn_label }}</a>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  (function() {
+    const second = 1000,
+          minute = second * 60,
+          hour = minute * 60,
+          day = hour * 24;
+
+    const countDownDate = new Date("{{ section.settings.end_date }}").getTime();
+
+    const x = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+
+      if (isNaN(countDownDate) || distance < 0) {
+        document.getElementById("countdown-{{ section.id }}").innerHTML = "<h3>SALE ENDED</h3>";
+        clearInterval(x);
+        return;
+      }
+
+      document.getElementById("days-{{ section.id }}").innerText = Math.floor(distance / day).toString().padStart(2, '0');
+      document.getElementById("hrs-{{ section.id }}").innerText = Math.floor((distance % day) / hour).toString().padStart(2, '0');
+      document.getElementById("mins-{{ section.id }}").innerText = Math.floor((distance % hour) / minute).toString().padStart(2, '0');
+      document.getElementById("secs-{{ section.id }}").innerText = Math.floor((distance % minute) / second).toString().padStart(2, '0');
+    }, 1000);
+  }());
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "settings": [
+    { "type": "header", "content": "Background Styling" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background Image" },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 90, "step": 10, "unit": "%", "label": "Image Overlay Darker", "default": 0 },
+    { "type": "color", "id": "bg_color", "label": "Section Background Color (If no image)", "default": "#f4f4f4" },
+    { "type": "color", "id": "card_bg_color", "label": "Timer Card Background", "default": "#ffffff" },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Hurry up!" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Sale ends in:" },
+    { "type": "text", "id": "end_date", "label": "End Date (MM/DD/YYYY HH:MM:SS)", "default": "12/31/2026 23:59:59" },
+    { "type": "text", "id": "btn_label", "label": "Button Label", "default": "Shop now!" },
+    { "type": "url", "id": "btn_link", "label": "Button Link" }
+  ],
+  "presets": [{ "name": "Countdown Timer" }]
+}
+{% endschema %}

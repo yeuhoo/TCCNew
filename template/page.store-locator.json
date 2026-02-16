@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "custom_store_locator_UF73Fc": {
+      "type": "custom-store-locator",
+      "name": "Google Map Store Section",
+      "settings": {
+        "api_key": "YOUR_API_KEY",
+        "address": "4518 13th Avenue, Brooklyn, NY",
+        "height": 500
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_store_locator_UF73Fc"
+  ]
+}

@@ -1,0 +1,201 @@
+{% stylesheet %}
+
+.custom-collection2-wrapper {
+  padding: 0 40px;
+}
+
+.custom-collection2-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1520px;
+  margin: 30px auto 0;
+}
+
+.custom-collection2-grid .product-card {
+  text-align: center;
+}
+
+.custom-collection2-grid img {
+  width: 100%;
+  display: block;
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 80%;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.product-image-wrapper img:nth-child(2) {
+  object-fit: contain;
+}
+
+.product-image-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.product-image-wrapper:hover .product-image-hover {
+  opacity: 1;
+}
+
+.product-image-wrapper:hover .product-image-main {
+  opacity: 0;
+}
+
+.product-detail-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-detail-title {
+  margin-top: 15px;
+  text-align: left;
+}
+
+.product-detail-price {
+  font-weight: 600;
+  margin-top: 0;
+}
+
+/* --- Bundle List Styling --- */
+.bundle-components {
+  margin-top: 10px;
+}
+
+.bundle-components ul {
+  padding-left: 18px;
+  margin: 5px 0 0;
+}
+
+.bundle-components li {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+  .custom-collection2-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .custom-collection2-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image-wrapper {
+    height: auto;
+  }
+
+  .custom-collection2-wrapper {
+    padding: 0;
+  }
+}
+
+{% endstylesheet %}
+
+<div class="custom-collection2-wrapper">
+
+  {% if section.settings.collection == blank %}
+    <p>Please select a collection.</p>
+  {% else %}
+
+    {% assign selected_collection = collections[section.settings.collection.handle] %}
+
+    {% if selected_collection.products_count == 0 %}
+      <p>No products in this collection.</p>
+    {% else %}
+
+      <div class="custom-collection2-grid">
+
+        {% for product in selected_collection.products %}
+        <div class="product-card">
+
+          <a href="{{ product.url }}">
+
+            <div class="product-image-wrapper">
+              <img 
+                class="product-image-main"
+                src="{{ product.images[0] | img_url: '1500x' }}" 
+                alt="{{ product.title }}"
+              >
+
+              {% if product.images.size > 1 %}
+                <img 
+                  class="product-image-hover"
+                  src="{{ product.images[1] | img_url: '1500x' }}" 
+                  alt="{{ product.title }}"
+                >
+              {% endif %}
+            </div>
+
+            <div class="product-detail-wrap">
+
+              <span class="product-detail-title">{{ product.title }}</span>
+              <p class="product-detail-price">{{ product.price | money }}</p>
+
+              {%- comment -%}
+                ⭐ BUNDLE OUTPUT (Shopify Bundles)
+              {%- endcomment -%}
+
+              {% if product.bundle != blank %}
+                <div class="bundle-components">
+                  <strong>Included:</strong>
+                  <ul>
+                    {% for component in product.bundle.components %}
+                      <li>
+                        {{ component.product.title }}
+                        {% if component.quantity %}
+                          — {{ component.quantity }} pcs
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+
+            </div>
+
+          </a>
+        </div>
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Custom Collection Grid 2",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Collection Grid 2"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,914 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "video_WJwMYG": {
+      "type": "video",
+      "name": "Video",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "video": "shopify://files/videos/6.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "background_type": "full_width",
+        "video_size": "large",
+        "autoplay": true,
+        "show_video_controls": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "#ffffff"
+      }
+    },
+    "collection_list_zeBBzh": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_g4Ap7G": {
+          "type": "collection",
+          "settings": {
+            "collection": "shop-new",
+            "subheading": "",
+            "title": "SHOP NEW",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_qQyWFB": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers",
+            "subheading": "",
+            "title": "SHOP BEST SELLERS",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_66WMc3": {
+          "type": "collection",
+          "settings": {
+            "collection": "all-products",
+            "subheading": "",
+            "title": "SHOP ALL",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_g4Ap7G",
+        "collection_qQyWFB",
+        "collection_66WMc3"
+      ],
+      "disabled": true,
+      "name": "Collection list",
+      "settings": {
+        "reveal_on_scroll": true,
+        "layout": "grid",
+        "subheading": "Timeless pieces for meaningful moments",
+        "title": "LUXURY. ELEGANCE. STYLE.",
+        "background": "#ffffff",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_DFd6dx": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "Timeless pieces for meaningful moments",
+        "title": "LUXURY. ELEGANCE. STYLE.",
+        "content": "",
+        "button_text1": "SHOP NEW",
+        "button_link1": "shopify://collections/shop-new",
+        "button_text2": "SHOP BEST SELLERS",
+        "button_link2": "shopify://collections/best-sellers",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "#2e2e2e",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#2e2e2e"
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers",
+            "label": "Best sellers",
+            "button_text": "",
+            "button_url": ""
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "shop-new",
+            "label": "New products",
+            "button_text": "",
+            "button_url": ""
+          }
+        },
+        "collection_MjWRCc": {
+          "type": "collection",
+          "settings": {
+            "collection": "all-products",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection_MjWRCc"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "Timeless pieces for meaningful moments",
+        "title": "LUXURY. ELEGANCE. STYLE.",
+        "content": "",
+        "products_count": 12,
+        "mobile_products_per_row": "2",
+        "products_per_row": 4,
+        "stack_products": false,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "collection_list_kt3MBK": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_qq3RJJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "tablecloth-main-category",
+            "image": "shopify://shop_images/image_153_1.png",
+            "subheading": "DISCOVER",
+            "title": "TABLECLOTHS",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_wWCLdL": {
+          "type": "collection",
+          "settings": {
+            "collection": "beddings-main-category",
+            "image": "shopify://shop_images/image_151.png",
+            "subheading": "DISCOVER",
+            "title": "BEDDINGS",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_DLMU94": {
+          "type": "collection",
+          "settings": {
+            "collection": "plastic-dinnerware-main-category",
+            "image": "shopify://shop_images/image_152.png",
+            "subheading": "DISCOVER",
+            "title": "PLASTIC DINNERWARE",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_qq3RJJ",
+        "collection_wWCLdL",
+        "collection_DLMU94"
+      ],
+      "disabled": true,
+      "name": "Collection list",
+      "settings": {
+        "reveal_on_scroll": false,
+        "layout": "collage",
+        "subheading": "DISCOVER OUR",
+        "title": "COLLECTIONS",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_knHGg7": {
+      "type": "rich-text",
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "subheading": "Lightweight, reusable, and made to impress—without the fragility",
+        "title": "Entertain Effortlessly",
+        "content": "",
+        "button_text1": "",
+        "button_link1": "",
+        "button_text2": "",
+        "button_link2": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_C9Tq8y": {
+      "type": "image-with-text-overlay",
+      "name": "Image with text overlay",
+      "settings": {
+        "collection": "tablecloth-main-category",
+        "reveal_on_scroll": false,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Tablecloths.jpg",
+        "subheading": "Lightweight, reusable, and made to impress—without the fragility",
+        "title": "Entertain Effortlessly",
+        "content": "",
+        "button_text": "SHOP NOW",
+        "button_link": "shopify://collections/tablecloth-main-category",
+        "link_style": "button",
+        "background_type": "boxed",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#2e2e2e",
+        "button_text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "collection_list_pHiYmF": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_ikwWfj": {
+          "type": "collection",
+          "settings": {
+            "collection": "tablecloth-main-category",
+            "subheading": "",
+            "title": "tablecloth",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_XzE8Ex": {
+          "type": "collection",
+          "settings": {
+            "collection": "tabletop-main-category",
+            "subheading": "",
+            "title": "tabletop",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_F6EkQL": {
+          "type": "collection",
+          "settings": {
+            "collection": "dining-main-category",
+            "subheading": "",
+            "title": "dining",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_9Kp3Vd": {
+          "type": "collection",
+          "settings": {
+            "collection": "lucite-main-category",
+            "subheading": "",
+            "title": "lucite",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_ikwWfj",
+        "collection_XzE8Ex",
+        "collection_F6EkQL",
+        "collection_9Kp3Vd"
+      ],
+      "custom_css": [
+        ".list-collections__item {max-height: 320px; height: 100%;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "reveal_on_scroll": false,
+        "layout": "grid",
+        "subheading": "",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_RWVMAz": {
+      "type": "rich-text",
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "subheading": "Luxurious beddings designed for comfort, crafted for beauty — turn every morning into a moment",
+        "title": "wake up in soft bloom",
+        "content": "",
+        "button_text1": "",
+        "button_link1": "",
+        "button_text2": "",
+        "button_link2": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_gV9F3R": {
+      "type": "image-with-text-overlay",
+      "name": "Image with text overlay",
+      "settings": {
+        "collection": "beddings-main-category",
+        "reveal_on_scroll": false,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Bedding.jpg",
+        "subheading": "Luxurious beddings designed for comfort, crafted for beauty — turn every morning into a moment",
+        "title": "wake up in soft bloom",
+        "content": "",
+        "button_text": "SHOP NOW",
+        "button_link": "shopify://collections/beddings-main-category",
+        "link_style": "button",
+        "background_type": "boxed",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#2e2e2e",
+        "button_text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "collection_list_JC6ETH": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_ydpWG8": {
+          "type": "collection",
+          "settings": {
+            "collection": "beddings-bedding-sets",
+            "subheading": "",
+            "title": "bedding sets",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_aaCATh": {
+          "type": "collection",
+          "settings": {
+            "collection": "beddings-pillows-comforters",
+            "subheading": "",
+            "title": "pillows & comforters",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_MDQn3F": {
+          "type": "collection",
+          "settings": {
+            "collection": "beddings-pillowcases-fitted-sheets",
+            "subheading": "",
+            "title": "pillowcases & fitted sheets",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_cGcgKY": {
+          "type": "collection",
+          "settings": {
+            "collection": "beddings-protectors-pads",
+            "subheading": "",
+            "title": "protectors & pads",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_ydpWG8",
+        "collection_aaCATh",
+        "collection_MDQn3F",
+        "collection_cGcgKY"
+      ],
+      "custom_css": [
+        ".list-collections__item {max-height: 320px; height: 100%;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "reveal_on_scroll": false,
+        "layout": "grid",
+        "subheading": "",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_4jmQCy": {
+      "type": "rich-text",
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "subheading": "Designed to blend into any space and stand out all at once",
+        "title": "DESIGNED TO REFLECT ELEGANCE",
+        "content": "",
+        "button_text1": "",
+        "button_link1": "",
+        "button_text2": "",
+        "button_link2": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_overlay_AnD8xw": {
+      "type": "image-with-text-overlay",
+      "name": "Image with text overlay",
+      "settings": {
+        "collection": "plastic-dinnerware-main-category",
+        "reveal_on_scroll": false,
+        "section_height": "medium",
+        "image": "shopify://shop_images/Plastic_Dinnerware-2.jpg",
+        "subheading": "Designed to blend into any space and stand out all at once",
+        "title": "DESIGNED TO REFLECT ELEGANCE",
+        "content": "",
+        "button_text": "SHOP NOW",
+        "button_link": "shopify://collections/plastic-dinnerware-main-category",
+        "link_style": "button",
+        "background_type": "boxed",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#2e2e2e",
+        "button_text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "collection_list_nqmNGe": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_TphFBH": {
+          "type": "collection",
+          "settings": {
+            "collection": "plastic-dinnerware-dinnerware",
+            "subheading": "",
+            "title": "dinnerware",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_piniYc": {
+          "type": "collection",
+          "settings": {
+            "collection": "plastic-dinnerware-chargers",
+            "subheading": "",
+            "title": "chargers",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_LgewKQ": {
+          "type": "collection",
+          "settings": {
+            "collection": "plastic-dinnerware-cups",
+            "subheading": "",
+            "title": "cups",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_U7eFxH": {
+          "type": "collection",
+          "settings": {
+            "collection": "plastic-dinnerware-cutlery",
+            "subheading": "",
+            "title": "cutlery",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_TphFBH",
+        "collection_piniYc",
+        "collection_LgewKQ",
+        "collection_U7eFxH"
+      ],
+      "custom_css": [
+        ".list-collections__item {max-height: 320px; height: 100%;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "reveal_on_scroll": false,
+        "layout": "grid",
+        "subheading": "",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_gYCQnd": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "Get alerts about new items, sales, and more.",
+        "title": "FREE UPS SHIPPING ON ORDERS OVER $200",
+        "content": "",
+        "button_text1": "",
+        "button_link1": "",
+        "button_text2": "",
+        "button_link2": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "#222222",
+        "text_color": "#ffffff",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "timeline_RjtjkC": {
+      "type": "timeline",
+      "blocks": {
+        "item_JQWy7Q": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image.webp",
+            "label": "BROOKLYN BOROUGH PARK",
+            "title": "BROOKLYN BOROUGH PARK",
+            "content": "<p>Nestled in one of Brooklyn’s busiest shopping districts, our Boro Park store offers a wide variety of bed linens, crystal items, tablecloths, party goods, flatware, toys, and more. Discover unbeatable closeout prices on high-quality items you won’t find anywhere else.</p>",
+            "button_text": "LEARN MORE",
+            "button_link": "shopify://pages/store-locator"
+          }
+        },
+        "item_bYWtP8": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image_1.jpg",
+            "label": "BROOKLYN WILLIAMSBURG",
+            "title": "BROOKLYN WILLIAMSBURG",
+            "content": "<p>Our Store in Williamsburg Brooklyn, is conveniently located in one of the busiest shopping locations in Brooklyn, come around and check out our large inventory of bed linens, comforters, crystal items, tablecloths, party goods, a variety of flatware, and much more. Everything is of beautiful quality at great closeout prices, price tags you have never seen before!</p>",
+            "button_text": "Learn More",
+            "button_link": ""
+          }
+        },
+        "item_tzYcXm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/https___s3.us-east-1.amazonaws.com_uploads.thevendry.co_23052_1683702416665_10_18_17_IAC_EXTERIOR20_auto_x2d.webp",
+            "label": "CEDARHURST",
+            "title": "CEDARHURST",
+            "content": "<p>Come on down and save at our Cedarhurst NY location. Come and see our large inventory of upscale Bedding, Crystal, Electronics, Flatware, Glassware, Luggage, Paper and Plastic Party Goods, Tablecloths, Toys and much more, at rock bottom low Closeout prices.</p>",
+            "button_text": "LEARN MORE",
+            "button_link": ""
+          }
+        },
+        "item_TjA9KH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/download.jpg",
+            "label": "LAKEWOOD NEW JERSEY",
+            "title": "LAKEWOOD NEW JERSEY",
+            "content": "<p>Come on and save at our Lakewood NJ location. Come and see our large inventory of upscale Bedding, Crystal, Electronics, Flatware, Glassware, Luggage, Paper and Plastic Party Goods, Tablecloths, Toys and much more, at rock bottom low Closeout prices.</p>",
+            "button_text": "LEARN MORE",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_JQWy7Q",
+        "item_bYWtP8",
+        "item_tzYcXm",
+        "item_TjA9KH"
+      ],
+      "disabled": true,
+      "name": "Timeline",
+      "settings": {
+        "subheading": "STORE",
+        "title": "STORE LOCATOR",
+        "text_position": "middle",
+        "background": "#363636",
+        "text_color": "#ffffff",
+        "item_background": "#ffffff",
+        "item_text_color": "#363636"
+      }
+    },
+    "image_with_text_block_38CQAp": {
+      "type": "image-with-text-block",
+      "disabled": true,
+      "name": "Image with text block",
+      "settings": {
+        "reveal_on_scroll": true,
+        "image": "shopify://shop_images/ChatGPT_Image_Jul_18_2025_at_09_22_20_PM_2.png",
+        "subheading": "CLASSIC TABLECLOTHS",
+        "title": "GOOD DESIGN & QUALITY",
+        "content": "<p>Usually made from cotton or polyester blends, classic tablecloths offer a crisp, versatile foundation that works for both casual meals and more polished settings. Easy to care for and available in a wide range of colors and textures.<br/><br/></p>",
+        "button_text": "SHOP CLASSIC TABLECLOTHS",
+        "button_link": "shopify://collections/tablecloth-classic-tablecloths",
+        "background_type": "full_width",
+        "text_position": "overlap_right",
+        "text_alignment": "left",
+        "text_background": "#363636",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#363636"
+      }
+    },
+    "image_with_text_block_QRLddm": {
+      "type": "image-with-text-block",
+      "disabled": true,
+      "name": "Image with text block",
+      "settings": {
+        "reveal_on_scroll": true,
+        "image": "shopify://shop_images/image_70.png",
+        "subheading": "Subheading",
+        "title": "MATERIAL",
+        "content": "<p>The fabric you choose sets the tone—not just for your table, but for the way you live. Some materials bring an effortless elegance, while others are made to handle spills, kids, or long dinners with friends. Whether you're looking for something timeless, low-maintenance, or a mix of both, here’s what to know before you decide.</p><p></p><p>From crisp linen to easy-care blends, each material offers a different feel, drape, and level of durability. Below is a breakdown of the most common tablecloth fabrics and where they shine.<br/><br/></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_position": "overlap_left",
+        "text_alignment": "left",
+        "text_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-1": {
+          "type": "image",
+          "settings": {
+            "text_position": "middle_left",
+            "subheading": "Premium Collection",
+            "title": "The Collection",
+            "button_1_text": "Learn more",
+            "button_1_link": "",
+            "button_2_text": "Shop",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#f3ff34",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "slide-2": {
+          "type": "image",
+          "settings": {
+            "text_position": "middle_center",
+            "subheading": "Meet the",
+            "title": "Product of the month",
+            "button_1_text": "Learn more",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#f3ff34",
+            "button_text_color": "#000000",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "slide-3": {
+          "type": "image",
+          "settings": {
+            "text_position": "middle_left",
+            "subheading": "Collaboration",
+            "title": "Discover now",
+            "button_1_text": "Learn more",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "text_color": "#ffffff",
+            "button_background": "#f3ff34",
+            "button_text_color": "#282828",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "slide-1",
+        "slide-2",
+        "slide-3"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_height": "medium",
+        "transition_type": "sweep",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "background": "#282828"
+      }
+    },
+    "shop-the-look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "look-1": {
+          "type": "look",
+          "settings": {
+            "dot_type": "normal",
+            "product_1": "",
+            "product_1_horizontal_position": 65,
+            "product_1_vertical_position": 36,
+            "product_1_horizontal_position_mobile": 75,
+            "product_1_vertical_position_mobile": 39,
+            "product_2": "",
+            "product_2_horizontal_position": 52,
+            "product_2_vertical_position": 49,
+            "product_2_horizontal_position_mobile": 53,
+            "product_2_vertical_position_mobile": 52,
+            "product_3": "",
+            "product_3_horizontal_position": 32,
+            "product_3_vertical_position": 66,
+            "product_3_horizontal_position_mobile": 21,
+            "product_3_vertical_position_mobile": 63
+          }
+        },
+        "look-2": {
+          "type": "look",
+          "settings": {
+            "dot_type": "normal",
+            "product_1": "",
+            "product_1_horizontal_position": 37,
+            "product_1_vertical_position": 54,
+            "product_1_horizontal_position_mobile": 60,
+            "product_1_vertical_position_mobile": 45,
+            "product_2": "",
+            "product_2_horizontal_position": 44,
+            "product_2_vertical_position": 78,
+            "product_2_horizontal_position_mobile": 50,
+            "product_2_vertical_position_mobile": 72,
+            "product_3": "",
+            "product_3_horizontal_position": 62,
+            "product_3_vertical_position": 50,
+            "product_3_horizontal_position_mobile": 70,
+            "product_3_vertical_position_mobile": 70
+          }
+        }
+      },
+      "block_order": [
+        "look-1",
+        "look-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "label": "Define your style"
+      }
+    },
+    "gallery": {
+      "type": "gallery",
+      "blocks": {
+        "image-1": {
+          "type": "image",
+          "settings": {
+            "caption": "<p>The state-of-the-art speaker designed with French audio experts.</p>"
+          }
+        },
+        "image-2": {
+          "type": "image",
+          "settings": {
+            "caption": "<p>Blends seamlessly into any environment.</p>"
+          }
+        },
+        "image-3": {
+          "type": "image",
+          "settings": {
+            "caption": "<p>Compatible with current and future technology.</p>"
+          }
+        },
+        "image-4": {
+          "type": "image",
+          "settings": {
+            "caption": "<p>Crafted from wood with brass-toned aluminum controls.</p>"
+          }
+        },
+        "image-5": {
+          "type": "image",
+          "settings": {
+            "caption": "<p>Simply place your device on top to power up.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "image-1",
+        "image-2",
+        "image-3",
+        "image-4",
+        "image-5"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "Our box",
+        "title": "The best speaker",
+        "show_arrows": false,
+        "background": "#f5f5f5",
+        "text_color": "#282828"
+      }
+    }
+  },
+  "order": [
+    "video_WJwMYG",
+    "collection_list_zeBBzh",
+    "rich_text_DFd6dx",
+    "featured-collections",
+    "collection_list_kt3MBK",
+    "rich_text_knHGg7",
+    "image_with_text_overlay_C9Tq8y",
+    "collection_list_pHiYmF",
+    "rich_text_RWVMAz",
+    "image_with_text_overlay_gV9F3R",
+    "collection_list_JC6ETH",
+    "rich_text_4jmQCy",
+    "image_with_text_overlay_AnD8xw",
+    "collection_list_nqmNGe",
+    "rich_text_gYCQnd",
+    "timeline_RjtjkC",
+    "image_with_text_block_38CQAp",
+    "image_with_text_block_QRLddm",
+    "slideshow",
+    "shop-the-look",
+    "gallery"
+  ]
+}

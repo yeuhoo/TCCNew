@@ -1,0 +1,157 @@
+<style>
+/* 1. Bar Styling */
+.shopify-section-group-header-group {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 99;
+}
+
+.marquee-announcement-wrapper {
+  overflow: hidden;
+  width: 100%;
+  padding: 5px 0 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* 2. Scrolling Track */
+.marquee-track {
+  display: flex;
+  animation: scroll-left linear infinite; 
+  width: fit-content;
+}
+
+/* THE HOVER PAUSE */
+.marquee-announcement-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+  cursor: default;
+}
+
+/* 3. Content and Separator Styling */
+.marquee-content {
+  display: flex;
+  align-items: center;
+}
+
+.marquee-item {
+  padding: 0 15px;
+  font-weight: 400;
+}
+.marquee-item a:hover {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+
+/* Fix for Richtext inside Marquee */
+.marquee-item p {
+  margin: 0;
+  display: inline;
+}
+
+.marquee-divider {
+  font-size: 1.2em;
+  padding: 0 5px;
+  opacity: 0.8;
+}
+
+/* 4. Animation Keyframes */
+@keyframes scroll-left {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+</style>
+
+<div class="marquee-announcement-wrapper" 
+     style="background-color: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};">
+  
+  <div class="marquee-track" style="animation-duration: {{ section.settings.speed }}s;">
+    
+    {% comment %} Create an array of the 3 text blocks {% endcomment %}
+    {% capture marquee_items %}
+      {{ section.settings.text_1 }}|{{ section.settings.text_2 }}|{{ section.settings.text_3 }}
+    {% endcapture %}
+    {% assign items = marquee_items | split: '|' %}
+    
+    {% for i in (1..2) %}
+      <span class="marquee-content" {% if forloop.last %}aria-hidden="true"{% endif %}>
+        {% for item in items %}
+          {% if item != blank %}
+            <span class="marquee-item">{{ item }}</span>
+            {% unless forloop.last %}
+              <span class="marquee-divider" style="color: {{ section.settings.divider_color }};">|</span>
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+      </span>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Scrolling Announcement",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Marquee Messages"
+    },
+    {
+      "type": "richtext",
+      "id": "text_1",
+      "label": "Message 1",
+      "default": "<p>Text 1: Free Shipping on all orders!</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2",
+      "label": "Message 2",
+      "default": "<p>Text 2: Limited Time Sale - Save 20%!</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "text_3",
+      "label": "Message 3",
+      "default": "<p>Text 3: Shop our New Arrivals Collection!</p>"
+    },
+    {
+      "type": "header",
+      "content": "Marquee Styling"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "label": "Scroll Speed",
+      "default": 15
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider (|) Color",
+      "default": "#ffa500"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling Announcement Bar"
+    }
+  ]
+}
+{% endschema %}
